@@ -303,6 +303,18 @@
     }
   });
 
+  // Prevent iOS Safari double-tap-to-zoom during rapid tapping
+  stage.addEventListener(
+    "touchend",
+    (e) => {
+      if (e.target.closest("#replay-btn") || e.target.closest("#spotify-wrap")) return;
+      if (state < 7) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
   window.addEventListener("keydown", (e) => {
     if ((e.code === "Space" || e.code === "Enter") && !e.repeat && state < 7) {
       e.preventDefault();
