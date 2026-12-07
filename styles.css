@@ -13,14 +13,6 @@
   touch-action: manipulation;
 }
 
-html {
-  background-color: #162244;
-}
-
-body {
-  background-color: #060c1a;
-}
-
 html,
 body {
   margin: 0;
@@ -28,6 +20,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background-color: #060c1a;
   color: var(--cream);
   font-family: var(--font-serif);
   user-select: none;
@@ -57,8 +50,8 @@ body {
 
 .sky-night {
   background:
-    radial-gradient(ellipse at 50% 24%, rgba(72, 98, 158, 0.36) 0%, rgba(22, 34, 68, 0) 62%),
-    linear-gradient(180deg, #162244 0%, #1d2d57 48%, #263966 100%);
+    radial-gradient(ellipse at 50% 26%, rgba(72, 98, 158, 0.34) 0%, rgba(6, 12, 26, 0) 62%),
+    linear-gradient(180deg, #060c1a 0%, #101b38 18%, #1a2a52 58%, #243663 100%);
 }
 
 .sky-dawn {
