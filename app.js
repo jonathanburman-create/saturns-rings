@@ -4,8 +4,6 @@
   const ctx = canvas.getContext("2d");
 
   const eraCounter = document.getElementById("era-counter");
-  const bubbleLeft = document.getElementById("bubble-left");
-  const bubbleRight = document.getElementById("bubble-right");
   const tapHint = document.getElementById("tap-hint");
 
   const ringsBack = document.getElementById("saturn-rings-back");
@@ -23,10 +21,7 @@
   const DAWN_NUDGE_DELAY_MS = 2200;
 
   // States:
-  // 0: intro
-  // 1: line1 ("what are you looking for?")
-  // 2: line2 ("saturn's rings")
-  // 3: line3 ("you might be waiting a while")
+  // 0: intro (first tap starts moving forward in time)
   // 4: time_passing (each tap moves forward in time toward 100,000,000 years ago)
   // 5: rings_revealed (3 taps through twilight into 21 days)
   // 6: dawn_21_days (3 taps to reveal good morning, Maya + Olivia Dean)
@@ -127,19 +122,6 @@
         decay: 0.45 + Math.random() * 0.4,
         r: 1 + Math.random() * 1.8
       };
-    });
-  }
-
-  function setBubble(bubbleEl, text) {
-    bubbleEl.querySelector(".bubble-text").textContent = text;
-    bubbleEl.classList.add("is-visible");
-    bubbleEl.setAttribute("aria-hidden", "false");
-  }
-
-  function hideBubbles() {
-    [bubbleLeft, bubbleRight].forEach((b) => {
-      b.classList.remove("is-visible");
-      b.setAttribute("aria-hidden", "true");
     });
   }
 
@@ -245,22 +227,7 @@
     hideTapNudge();
 
     if (state === 0) {
-      state = 1;
-      setBubble(bubbleLeft, "what are you looking for?");
-      scheduleTapNudge(NUDGE_DELAY_MS);
-    } else if (state === 1) {
-      state = 2;
-      hideBubbles();
-      setBubble(bubbleRight, "saturn's rings");
-      scheduleTapNudge(NUDGE_DELAY_MS);
-    } else if (state === 2) {
-      state = 3;
-      hideBubbles();
-      setBubble(bubbleLeft, "you might be waiting a while");
-      scheduleTapNudge(NUDGE_DELAY_MS);
-    } else if (state === 3) {
       state = 4;
-      hideBubbles();
       spawnRingParticles();
       stepTimeForward();
       scheduleTapNudge(NUDGE_DELAY_MS);
@@ -312,7 +279,6 @@
       "is-dawn",
       "is-finale"
     );
-    hideBubbles();
     hideTapNudge();
 
     dawnOverlay.classList.remove("is-visible");
