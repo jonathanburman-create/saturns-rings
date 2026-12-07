@@ -13,6 +13,14 @@
   touch-action: manipulation;
 }
 
+html {
+  background-color: #162244;
+}
+
+body {
+  background-color: #060c1a;
+}
+
 html,
 body {
   margin: 0;
@@ -20,7 +28,6 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, #162244 0%, #1d2d57 48%, #263966 100%);
   color: var(--cream);
   font-family: var(--font-serif);
   user-select: none;
