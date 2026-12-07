@@ -101,16 +101,22 @@ body {
   justify-content: center;
   z-index: 6;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage.is-era-hidden .era-bar {
   opacity: 0;
+  transform: translateY(-6px);
 }
 
 .stage.is-finale .era-bar {
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transform: translateY(-8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .era-counter {
@@ -118,6 +124,7 @@ body {
   font-family: var(--font-mono);
   font-weight: 300;
   font-size: clamp(0.75rem, 2.8vw, 0.9rem);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.14em;
   color: var(--cream-soft);
   text-shadow: 0 1px 10px rgba(8, 12, 26, 0.6);
@@ -217,22 +224,42 @@ body {
 }
 
 .shark-left {
-  animation: sharkBobLeft 5.6s ease-in-out infinite;
+  animation: sharkSwimLeft 8.4s ease-in-out infinite;
 }
 
 .shark-right {
-  animation: sharkBobRight 6.2s ease-in-out infinite;
+  animation: sharkSwimRight 9.2s ease-in-out infinite;
 }
 
 .shark-tail {
   transform-box: fill-box;
   transform-origin: right center;
-  animation: tailSwish 3.8s ease-in-out infinite;
+  animation: tailSwish 2.5s ease-in-out infinite;
 }
 
 .shark-tail-right {
   transform-origin: left center;
-  animation-duration: 4.3s;
+  animation-duration: 2.8s;
+}
+
+.shark-pec {
+  transform-box: fill-box;
+  transform-origin: top right;
+  animation: pecWave 3.2s ease-in-out infinite;
+}
+
+.shark-pec-right {
+  transform-origin: top left;
+  animation-duration: 3.5s;
+}
+
+.bubble {
+  opacity: 0;
+  animation: bubbleRise 5.4s ease-out infinite;
+}
+
+.bubble.b2 {
+  animation-delay: 2.4s;
 }
 
 @keyframes waveDriftA {
@@ -253,30 +280,68 @@ body {
   }
 }
 
-@keyframes sharkBobLeft {
+@keyframes sharkSwimLeft {
   0%, 100% {
-    transform: translate(118px, 136px) rotate(-2deg);
+    transform: translate(110px, 137px) rotate(-2.5deg);
+  }
+  25% {
+    transform: translate(122px, 131px) rotate(1.2deg);
   }
   50% {
-    transform: translate(118px, 130px) rotate(1deg);
+    transform: translate(132px, 134px) rotate(2deg);
+  }
+  75% {
+    transform: translate(120px, 139px) rotate(-1.2deg);
   }
 }
 
-@keyframes sharkBobRight {
+@keyframes sharkSwimRight {
   0%, 100% {
-    transform: translate(298px, 141px) rotate(2deg);
+    transform: translate(306px, 141px) rotate(2.5deg);
+  }
+  25% {
+    transform: translate(294px, 135px) rotate(-1.2deg);
   }
   50% {
-    transform: translate(298px, 135px) rotate(-1.5deg);
+    transform: translate(284px, 138px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(296px, 143px) rotate(1deg);
   }
 }
 
 @keyframes tailSwish {
   0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes pecWave {
+  0%, 100% {
     transform: rotate(-4deg);
   }
   50% {
-    transform: rotate(5deg);
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(4px) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.1);
+    opacity: 0;
   }
 }
 

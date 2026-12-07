@@ -167,9 +167,13 @@
     state = 6;
     finalTaps = 0;
     hideTapNudge();
-    stage.classList.remove("is-twilight-1", "is-twilight-2", "is-era-hidden");
+    stage.classList.remove("is-twilight-1", "is-twilight-2");
     stage.classList.add("is-dawn");
     eraCounter.textContent = "21 days";
+    void eraCounter.offsetWidth;
+    requestAnimationFrame(() => {
+      stage.classList.remove("is-era-hidden");
+    });
 
     scheduleTapNudge(DAWN_NUDGE_DELAY_MS);
   }
@@ -319,7 +323,7 @@
     lastFrameTime = now;
 
     if (state === 4 && displayProgress < targetProgress) {
-      displayProgress += (targetProgress - displayProgress) * Math.min(1, dt * 6.5);
+      displayProgress += (targetProgress - displayProgress) * Math.min(1, dt * 5.2);
       if (targetProgress - displayProgress < 0.002) {
         displayProgress = targetProgress;
       }
