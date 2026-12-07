@@ -5,7 +5,6 @@
 
   const eraCounter = document.getElementById("era-counter");
   const tapHint = document.getElementById("tap-hint");
-  const themeColorMeta = document.getElementById("theme-color-meta");
 
   const ringsBack = document.getElementById("saturn-rings-back");
   const ringsFront = document.getElementById("saturn-rings-front");
@@ -170,7 +169,6 @@
     hideTapNudge();
     stage.classList.remove("is-twilight-1", "is-twilight-2");
     stage.classList.add("is-dawn");
-    if (themeColorMeta) themeColorMeta.setAttribute("content", "#253359");
     eraCounter.textContent = "21 days";
     void eraCounter.offsetWidth;
     requestAnimationFrame(() => {
@@ -245,11 +243,9 @@
 
       if (postRingTaps === 1) {
         stage.classList.add("is-era-hidden", "is-twilight-1");
-        if (themeColorMeta) themeColorMeta.setAttribute("content", "#182242");
         scheduleTapNudge(NUDGE_DELAY_MS);
       } else if (postRingTaps === 2) {
         stage.classList.add("is-twilight-2");
-        if (themeColorMeta) themeColorMeta.setAttribute("content", "#202b4f");
         scheduleTapNudge(NUDGE_DELAY_MS);
       } else {
         enterDawn21Days();
@@ -287,7 +283,6 @@
       "is-dawn",
       "is-finale"
     );
-    if (themeColorMeta) themeColorMeta.setAttribute("content", "#0f1833");
     hideTapNudge();
 
     dawnOverlay.classList.remove("is-visible");
