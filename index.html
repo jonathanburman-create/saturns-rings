@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>saturn's rings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Saturn's Rings interactive story">
+    <!-- Sky gradients (night -> dawn crossfade) -->
+    <div class="sky-layer sky-night" aria-hidden="true"></div>
+    <div class="sky-layer sky-dawn" aria-hidden="true"></div>
+
+    <!-- Starfield & stardust canvas -->
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle storybook paper grain -->
+    <svg class="paper-grain" aria-hidden="true">
+      <filter id="grain-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain-filter)" opacity="0.06" />
+    </svg>
+
+    <!-- Era counter -->
+    <header class="era-bar">
+      <p id="era-counter" class="era-counter">400,000,000 years ago</p>
+    </header>
+
+    <!-- Saturn in upper sky -->
+    <section class="saturn-wrap" aria-hidden="true">
+      <svg id="saturn-svg" class="saturn-svg" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="saturn-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7dfb0" stop-opacity="0.34" />
+            <stop offset="55%" stop-color="#e8b878" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#e8b878" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="saturn-body-grad" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#faeccd" />
+            <stop offset="45%" stop-color="#e8c387" />
+            <stop offset="85%" stop-color="#c49158" />
+            <stop offset="100%" stop-color="#9e6d42" />
+          </radialGradient>
+          <linearGradient id="ring-grad-back" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e7cda0" stop-opacity="0.15" />
+            <stop offset="25%" stop-color="#f7e3bd" stop-opacity="0.58" />
+            <stop offset="50%" stop-color="#d7ae76" stop-opacity="0.45" />
+            <stop offset="75%" stop-color="#f7e3bd" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#e7cda0" stop-opacity="0.15" />
+          </linearGradient>
+          <linearGradient id="ring-grad-front" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e7cda0" stop-opacity="0.2" />
+            <stop offset="22%" stop-color="#fae9c8" stop-opacity="0.88" />
+            <stop offset="50%" stop-color="#edd09e" stop-opacity="0.92" />
+            <stop offset="78%" stop-color="#fae9c8" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#e7cda0" stop-opacity="0.2" />
+          </linearGradient>
+          <clipPath id="planet-clip">
+            <circle cx="140" cy="100" r="38" />
+          </clipPath>
+          <clipPath id="ring-back-clip">
+            <rect x="0" y="0" width="280" height="100" />
+          </clipPath>
+          <clipPath id="ring-front-clip">
+            <rect x="0" y="100" width="280" height="100" />
+          </clipPath>
+        </defs>
+
+        <!-- Soft ambient glow -->
+        <circle cx="140" cy="100" r="82" fill="url(#saturn-glow)" />
+
+        <!-- Back half of rings (initially hidden) -->
+        <g id="saturn-rings-back" class="saturn-rings" transform="rotate(-14 140 100)">
+          <g clip-path="url(#ring-back-clip)">
+            <ellipse cx="140" cy="100" rx="94" ry="23" stroke="url(#ring-grad-back)" stroke-width="11" fill="none" />
+            <ellipse cx="140" cy="100" rx="76" ry="18" stroke="#f5e2bd" stroke-opacity="0.38" stroke-width="3.5" fill="none" />
+            <ellipse cx="140" cy="100" rx="105" ry="26" stroke="#f9ecd2" stroke-opacity="0.22" stroke-width="2" fill="none" />
+          </g>
+        </g>
+
+        <!-- Planet body -->
+        <g clip-path="url(#planet-clip)">
+          <circle cx="140" cy="100" r="38" fill="url(#saturn-body-grad)" />
+          <!-- Soft painterly bands -->
+          <path d="M96 86 Q140 91 184 85" stroke="#d19d63" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" fill="none" />
+          <path d="M96 98 Q140 103 184 97" stroke="#f8e5bf" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M96 111 Q140 116 184 110" stroke="#b8814a" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round" fill="none" />
+          <!-- Subtle shadow crescent -->
+          <path d="M156 62 A38 38 0 0 1 156 138 A30 38 0 0 0 156 62 Z" fill="#5e3e27" fill-opacity="0.22" />
+        </g>
+
+        <!-- Front half of rings (initially hidden) -->
+        <g id="saturn-rings-front" class="saturn-rings" transform="rotate(-14 140 100)">
+          <g clip-path="url(#ring-front-clip)">
+            <ellipse cx="140" cy="100" rx="94" ry="23" stroke="url(#ring-grad-front)" stroke-width="11" fill="none" />
+            <ellipse cx="140" cy="100" rx="76" ry="18" stroke="#fff3da" stroke-opacity="0.55" stroke-width="3.5" fill="none" />
+            <ellipse cx="140" cy="100" rx="105" ry="26" stroke="#fff6e3" stroke-opacity="0.34" stroke-width="2" fill="none" />
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Dialogue bubbles -->
+    <section class="dialogue-layer" aria-live="polite">
+      <div id="bubble-left" class="speech-bubble bubble-left" aria-hidden="true">
+        <span class="bubble-text"></span>
+      </div>
+      <div id="bubble-right" class="speech-bubble bubble-right" aria-hidden="true">
+        <span class="bubble-text"></span>
+      </div>
+    </section>
+
+    <!-- Ocean & two stargazing sharks -->
+    <section class="ocean-wrap" aria-hidden="true">
+      <svg class="ocean-svg" viewBox="0 0 420 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ocean-back-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a2c4f" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#0b1428" stop-opacity="0.96" />
+          </linearGradient>
+          <linearGradient id="ocean-mid-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#142444" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#081021" stop-opacity="0.98" />
+          </linearGradient>
+          <linearGradient id="ocean-front-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#101d38" stop-opacity="0.94" />
+            <stop offset="100%" stop-color="#060c1a" stop-opacity="1" />
+          </linearGradient>
+          <linearGradient id="shark-a-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c96b8" />
+            <stop offset="60%" stop-color="#566f91" />
+            <stop offset="100%" stop-color="#3c5170" />
+          </linearGradient>
+          <linearGradient id="shark-b-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#87a1c2" />
+            <stop offset="60%" stop-color="#5e789b" />
+            <stop offset="100%" stop-color="#415778" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant gentle wave -->
+        <g class="wave-layer wave-back">
+          <path d="M-40 124 Q30 112 100 124 T240 124 T380 124 T520 124 L520 280 L-40 280 Z" fill="url(#ocean-back-grad)" />
+        </g>
+
+        <!-- Starlight shimmer on water -->
+        <g class="water-shimmer" opacity="0.28">
+          <ellipse cx="210" cy="134" rx="52" ry="3.5" fill="#f5e2ba" />
+          <ellipse cx="204" cy="144" rx="34" ry="2.2" fill="#f5e2ba" opacity="0.7" />
+          <ellipse cx="216" cy="153" rx="20" ry="1.8" fill="#f5e2ba" opacity="0.5" />
+        </g>
+
+        <!-- Mid wave -->
+        <g class="wave-layer wave-mid">
+          <path d="M-40 138 Q45 126 130 138 T300 138 T470 138 L470 280 L-40 280 Z" fill="url(#ocean-mid-grad)" />
+        </g>
+
+        <!-- Left Shark (floating, gazing up toward Saturn) -->
+        <g id="shark-left" class="shark shark-left" transform="translate(118, 136)">
+          <!-- Tail fin -->
+          <g class="shark-tail">
+            <path d="M-44 10 C-60 2, -68 -10, -70 -14 C-62 -6, -56 2, -52 10 C-58 17, -64 24, -67 27 C-58 22, -50 16, -42 15 Z" fill="#4b6384" />
+          </g>
+          <!-- Dorsal fin -->
+          <path d="M-12 -10 C-18 -30, -28 -34, -30 -34 C-24 -22, -23 -12, -25 -6 Z" fill="#536d90" />
+          <!-- Body -->
+          <path d="M-45 11 C-38 -8, -14 -16, 12 -12 C28 -9, 41 0, 44 7 C36 14, 22 18, 4 19 C-18 20, -35 17, -45 11 Z" fill="url(#shark-a-grad)" />
+          <!-- Soft belly -->
+          <path d="M-32 14 C-16 18, 12 18, 36 10 C25 16, 10 19, -8 19 C-20 19, -27 17, -32 14 Z" fill="#c7d5e6" fill-opacity="0.55" />
+          <!-- Pectoral fin -->
+          <path d="M-4 12 C-12 24, -22 29, -26 28 C-20 20, -14 14, -10 11 Z" fill="#465c7d" />
+          <!-- Gill marks -->
+          <path d="M8 2 Q6 7 8 11 M13 3 Q11 7 13 11 M18 4 Q16 7 18 10" stroke="#2f415c" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.7" />
+          <!-- Eye looking upward -->
+          <circle cx="26" cy="0" r="3" fill="#101829" />
+          <circle cx="26.8" cy="-1.2" r="1.1" fill="#fff7e6" />
+          <!-- Subtle smile -->
+          <path d="M31 8 Q36 9 40 7" stroke="#2a3a54" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.65" />
+        </g>
+
+        <!-- Right Shark (smaller/companion, facing left & gazing up toward Saturn) -->
+        <g id="shark-right" class="shark shark-right" transform="translate(298, 141)">
+          <!-- Tail fin -->
+          <g class="shark-tail shark-tail-right">
+            <path d="M40 9 C54 2, 62 -9, 64 -13 C57 -6, 51 2, 47 9 C53 15, 58 21, 61 24 C53 19, 45 14, 38 13 Z" fill="#526a8d" />
+          </g>
+          <!-- Dorsal fin -->
+          <path d="M10 -9 C16 -27, 25 -31, 27 -31 C22 -20, 21 -11, 23 -5 Z" fill="#5b769b" />
+          <!-- Body -->
+          <path d="M41 10 C35 -7, 13 -14, -11 -10 C-26 -8, -37 1, -40 7 C-32 13, -19 16, -3 17 C17 18, 32 15, 41 10 Z" fill="url(#shark-b-grad)" />
+          <!-- Soft belly -->
+          <path d="M29 12 C14 16, -11 16, -33 9 C-22 14, -9 17, 7 17 C18 17, 24 15, 29 12 Z" fill="#d0dceb" fill-opacity="0.55" />
+          <!-- Pectoral fin -->
+          <path d="M4 11 C11 22, 20 26, 23 25 C18 18, 13 13, 9 10 Z" fill="#4c6386" />
+          <!-- Gill marks -->
+          <path d="M-7 2 Q-5 6 -7 10 M-12 3 Q-10 6 -12 10 M-17 4 Q-15 6 -17 9" stroke="#2f415c" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.7" />
+          <!-- Eye looking upward -->
+          <circle cx="-24" cy="0" r="2.8" fill="#101829" />
+          <circle cx="-24.8" cy="-1.1" r="1" fill="#fff7e6" />
+          <!-- Subtle smile -->
+          <path d="M-29 7 Q-33 8 -37 6" stroke="#2a3a54" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
+        </g>
+
+        <!-- Foreground wave lapping gently in front of sharks -->
+        <g class="wave-layer wave-front">
+          <path d="M-40 152 Q50 142 140 153 T320 152 T480 153 L480 280 L-40 280 Z" fill="url(#ocean-front-grad)" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Bottom tap nudge (only appears if idle) -->
+    <footer class="prompt-bar">
+      <div id="tap-hint" class="tap-hint">tap</div>
+    </footer>
+
+    <!-- Final dawn reveal overlay -->
+    <section id="dawn-overlay" class="dawn-overlay" aria-hidden="true">
+      <div class="dawn-content">
+        <h1 id="good-morning" class="good-morning">good morning, Maya</h1>
+
+        <div id="spotify-wrap" class="spotify-wrap">
+          <iframe
+            id="spotify-iframe"
+            style="border-radius: 12px"
+            src="https://open.spotify.com/embed/track/312z6PZ8wwREck8613PkJk?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="A Couple Minutes by Olivia Dean on Spotify"
+          ></iframe>
+        </div>
+      </div>
+
+      <button id="replay-btn" class="replay-btn" type="button">replay</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
